@@ -164,3 +164,147 @@
         overflow-x: auto;
     }
 }
+
+/* Digital Garden 淺色配色：僅覆寫 Stack 色彩變數，保留深色與閱讀版面。 */
+:root[data-scheme="light"] {
+    --body-background: #f7f5f0;
+    --accent-color: #35533d;
+    --accent-color-darker: #273e2d;
+    --accent-color-text: #ffffff;
+    --body-text-color: #526353;
+
+    --card-background: #ffffff;
+    --card-background-selected: #e4e8dd;
+    --card-text-color-main: #29352f;
+    --card-text-color-secondary: #526353;
+    --card-text-color-tertiary: #526353;
+    --card-separator-color: #d6decf;
+
+    --blockquote-background-color: #eef1e7;
+    --link-background-color: 228, 232, 221;
+    --code-background-color: #e4e8dd;
+    --code-text-color: #35533d;
+    --table-border-color: #d6decf;
+    --tr-even-background-color: #f2f4ed;
+    --kbd-border-color: #d6decf;
+    --scrollbar-thumb: #b7c3af;
+}
+
+/* 既有 WikiLink 使用固定藍色；淺色模式改用品牌綠。 */
+:root[data-scheme="light"] .article-content a.internal-link {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+
+    &:hover {
+        color: var(--accent-color-darker);
+        border-bottom-color: var(--accent-color-darker);
+        background-color: rgba(53, 83, 61, 0.1);
+    }
+}
+
+/* Phase 1：保留既有樣式，統一卡片圓角與深色配色。 */
+:root {
+    --card-border-radius: 12px;
+}
+
+:root[data-scheme="dark"] {
+    --body-background: #18221d;
+    --body-text-color: #edf2e9;
+    --accent-color: #b6d3b7;
+    --accent-color-darker: #d4e6d3;
+    --accent-color-text: #18221d;
+    --card-background: #222e26;
+    --card-background-selected: #34463a;
+    --card-text-color-main: #edf2e9;
+    --card-text-color-secondary: #d4e1d3;
+    --card-text-color-tertiary: #c5d5c4;
+    --card-separator-color: #526353;
+    --blockquote-background-color: #2c3c31;
+    --link-background-color: 52, 70, 58;
+    --code-background-color: #34463a;
+    --code-text-color: #edf2e9;
+    --table-border-color: #526353;
+    --tr-even-background-color: #2c3c31;
+    --kbd-border-color: #879e88;
+    --scrollbar-thumb: #7a987a;
+}
+
+/* WCAG AA 分類標籤：覆寫 Stack 的輪替色與分類自訂行內色。 */
+:root[data-scheme="light"] .article-category a {
+    background-color: #35533d !important;
+    color: #ffffff !important;
+}
+
+:root[data-scheme="dark"] .article-category a {
+    background-color: #b6d3b7 !important;
+    color: #18221d !important;
+}
+
+/* WCAG AA 文章內容：程式碼、WikiLink、圖片卡片與嵌入片段。 */
+:root[data-scheme="light"] .article-content .chroma {
+    .lnt, .ln, .cp, .gu { color: #526353; }
+    .nt, .gd { color: #a02c4f; }
+    .na { color: #35533d; }
+    .s { color: #805100; }
+}
+
+:root[data-scheme="dark"] .article-content .chroma {
+    .lnt, .ln, .cp, .gu { color: #b6c5b5; }
+    .nt, .gd { color: #ff869d; }
+}
+
+:root[data-scheme="dark"] .article-content a.internal-link {
+    color: #c8e4c8;
+    border-bottom-color: currentColor;
+
+    &:hover {
+        color: #edf2e9;
+        border-bottom-color: currentColor;
+        background-color: #34463a;
+    }
+}
+
+/* 保留封面圖，僅以實色標題底確保文字對比。 */
+.article-list--tile article.has-image .article-details {
+    background: transparent !important; /* 覆寫主題的行內漸層 */
+}
+.article-list--tile article.has-image .article-title {
+    background: #29352f;
+    color: #ffffff;
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+/* GitLab 嵌入元件維持其淺色背景，文字使用深色。 */
+:root[data-scheme="dark"] .gitlab-embed-snippets {
+    color: #29352f;
+    .gitlab-embedded-snippets-title, .gl-text-subtle, .diff-line-num {
+        color: #29352f;
+    }
+}
+
+/* 補齊 YAML 等語法標記及程式碼註解的對比。 */
+:root[data-scheme="light"] .article-content .chroma {
+    .l, .m, .s2, .kc, .gi { color: #35533d; }
+}
+:root[data-scheme="dark"] .article-content .chroma {
+    .c, .c1, .cm, .cs, .ch, .cpf { color: #b6c5b5; }
+}
+
+/* 原生模式按鈕保留側欄排版並提供可見鍵盤焦點。 */
+.color-scheme-menu-item {
+    margin-top: auto;
+    list-style: none;
+}
+#dark-mode-toggle {
+    border: 0;
+    padding: 4px 6px;
+    min-height: 44px;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+}
+#dark-mode-toggle:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: -2px;
+}
