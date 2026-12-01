@@ -17,6 +17,13 @@
 
 <section class="article-content">
     {{ $content := .Content }}
+
+    {{/* Preserve literal WikiLink examples in inline and fenced code. */}}
+    {{ range findRE `(?s)<code(?:\s[^>]*)?>.*?</code>` $content }}
+        {{ $protected := replace . `[[` `&#91;&#91;` }}
+        {{ $protected = replace $protected `]]` `&#93;&#93;` }}
+        {{ $content = replace $content . $protected }}
+    {{ end }}
     
     {{/* 1. 處理帶有別名的連結 [[檔案名稱|顯示文字]] */}}
     {{ $content = $content | replaceRE `\[\[([^\]|]+)\|([^\]]+)\]\]` "<a href=\"/p/$1\" class=\"internal-link\">$2</a>" }}

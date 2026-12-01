@@ -308,3 +308,22 @@
     outline: 2px solid var(--accent-color);
     outline-offset: -2px;
 }
+
+/* 文章文字連結以持續可見的底線辨識，不只依靠顏色。 */
+.article-content a.link,
+:root .article-content a.internal-link,
+.article-content a.footnote-ref,
+.article-content a.footnote-backref {
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+}
+
+.article-content a.link:focus-visible,
+.article-content a.internal-link:focus-visible,
+.article-content a.footnote-ref:focus-visible,
+.article-content a.footnote-backref:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
