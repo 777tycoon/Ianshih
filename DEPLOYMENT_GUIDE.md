@@ -95,3 +95,16 @@ hugo server -D
 | **Build output directory** | `public` | 發布目錄 |
 | **環境變數: `HUGO_VERSION`** | `0.134.0` 或更高 | **關鍵**：未設定可能導致舊版 Hugo 編譯 Stack 主題失敗 |
 | **環境變數: `TZ`** | `Asia/Taipei` | 確保文章時間與時區正確 |
+
+## 正式部署紀錄
+
+### 2026-11-25 閱讀版面
+
+- **平台與分支**：Cloudflare Pages 專案 ianshih，production，master。
+- **完整提交**：ee47aa0de8c1a691c20f510f009b02b707e4d442。
+- **部署完成**：2026-11-25 10:02:01（Asia/Taipei，UTC+8），deploy 階段回傳 success。
+- **部署 ID**：23c2e658-66df-4cc5-9da3-dcfc101bf846。
+- **變更內容**：閱讀欄寬、正文排版與手機寬表格的區塊水平捲動。
+- **正式版本查驗**：2026-11-27 查閱 Cloudflare Pages，該專案的正式部署指向此提交。
+- **配色狀態**：截至 2026-11-27，暖白與森林綠仍是 assets/scss/custom.scss 的本機未提交變更，尚未部署。
+- **來源**：[GitHub 提交](https://github.com/777tycoon/Ianshih/commit/ee47aa0de8c1a691c20f510f009b02b707e4d442) · [Cloudflare 部署](https://23c2e658.ianshih.pages.dev)。

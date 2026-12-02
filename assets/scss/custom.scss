@@ -327,3 +327,15 @@
     outline: 2px solid currentColor;
     outline-offset: 2px;
 }
+
+/* 補強運算子與深色搜尋提示文字對比，不影響閱讀字級或欄寬。 */
+:root[data-scheme="light"] .article-content .chroma {
+    .o, .ow { color: #a02c4f; }
+}
+:root[data-scheme="dark"] .article-content .chroma {
+    .o, .ow { color: #ff869d; }
+}
+:root[data-scheme="dark"] .search-form input::placeholder {
+    color: var(--card-text-color-tertiary);
+    opacity: 1;
+}
