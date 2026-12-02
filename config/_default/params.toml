@@ -2,7 +2,7 @@
 mainSections = ["post"]
 # Output page's full content in RSS.
 rssFullContent = true
-favicon = "/favicon.ico"
+favicon = "img/favicon.ico"
 
 [footer]
 since = 2020
@@ -13,13 +13,9 @@ published = "2006-01-02"
 lastUpdated = "2006-01-02"
 
 [sidebar]
+avatar = "img/avatar.png"
 emoji = "🍇"
 subtitle = "歡迎來到我的數位花園"
-
-[sidebar.avatar]
-enabled = true
-local = true
-src = "img/avatar.png"
 
 [article]
 headingAnchor = false
@@ -59,16 +55,12 @@ type = "toc"
 site = ""
 card = "summary_large_image"
 
-[defaultImage.opengraph]
-enabled = false
-local = false
-src = ""
 
 [colorScheme]
 toggle = true
 default = "light"
 
-[imageProcessing.cover]
+[imageProcessing.thumbnail]
 enabled = true
 
 [imageProcessing.content]

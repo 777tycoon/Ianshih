@@ -1,0 +1,5 @@
+{{- $page := .Page -}}
+{{- $image := partialCached "helper/image" (dict "Image" $page.Params.image "Resources" $page.Resources "Context" $page) $page.RelPermalink "articleList" -}}
+<article class="{{ if $image }}has-image{{ end }}">
+    {{ partial "article/components/homepage-header" (dict "Page" $page "IsFirst" .IsFirst) }}
+</article>

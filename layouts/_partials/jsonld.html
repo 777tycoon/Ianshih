@@ -15,7 +15,7 @@
 {{- with $a.description }}{{ $author = merge $author (dict "description" .) }}{{ end -}}
 {{- with $a.knowsAbout }}{{ $author = merge $author (dict "knowsAbout" .) }}{{ end -}}
 {{- with $a.sameAs }}{{ $author = merge $author (dict "sameAs" .) }}{{ end -}}
-{{- with site.Params.sidebar.avatar.src -}}
+{{- with site.Params.sidebar.avatar -}}
   {{- with resources.Get . -}}
     {{- $author = merge $author (dict "image" .Permalink) -}}
   {{- end -}}
@@ -30,7 +30,7 @@
       "@id" (printf "%s#website" site.Home.Permalink)
       "name" site.Title
       "url" site.Home.Permalink
-      "inLanguage" site.LanguageCode
+      "inLanguage" site.Language.Locale
       "author" (dict "@id" (printf "%s#author" site.Home.Permalink))
   -}}
   {{- with $cfg.siteDescription }}{{ $website = merge $website (dict "description" .) }}{{ end -}}
@@ -47,7 +47,7 @@
       "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
       "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
       "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
-      "inLanguage" site.LanguageCode
+      "inLanguage" site.Language.Locale
       "description" $desc
       "wordCount" .WordCount
       "author" $author

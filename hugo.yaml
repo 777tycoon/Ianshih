@@ -1,12 +1,11 @@
 baseURL: https://digivineyard.com/
-languageCode: zh-tw
+locale: zh-Hant-TW
 title: 數位葡萄園
-theme: github.com/CaiJimmy/hugo-theme-stack/v3
 
 module:
   hugoVersion:
     extended: true
-    min: "0.120.0"
+    min: "0.171.0"
 
 params:
     main:
