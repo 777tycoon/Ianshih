@@ -1,0 +1,28 @@
+{{ $content := .Content }}
+{{/* The page header already prints the title. Keep different headings in the article. */}}
+{{ range findRESubmatch `(?s)^\s*<h1(?:\s[^>]*)?>(.*?)</h1>` $content 1 }}
+  {{ $title := index . 1 | plainify | htmlUnescape | replaceRE `^\s+|\s+$` "" }}
+  {{ if eq $title $.Title }}
+    {{ $anchor := "" }}
+    {{ with findRE `id="[^"]+"` (index . 0) 1 }}
+      {{ $anchor = printf "<span %s></span>" (index . 0) }}
+    {{ end }}
+    {{ $content = replace $content (index . 0) $anchor 1 }}
+  {{ end }}
+{{ end }}
+{{/* Preserve literal WikiLink examples inside code, as on the existing site. */}}
+{{ range findRE "(?s)<code(?:\\s[^>]*)?>.*?</code>" $content }}
+  {{ $protected := replace . "[[" "&#91;&#91;" }}
+  {{ $protected = replace $protected "]]" "&#93;&#93;" }}
+  {{ $content = replace $content . $protected }}
+{{ end }}
+{{/* Link published targets locally. Keep unresolved source references readable. */}}
+{{ range findRESubmatch "\\[\\[([^\\]|]+)(?:\\|([^\\]]+))?\\]\\]" $content }}
+  {{ $match := index . 0 }}
+  {{ $slug := index . 1 }}
+  {{ $label := default $slug (index . 2) }}
+  {{ with site.GetPage (printf "/post/%s" $slug) }}
+    {{ $content = replace $content $match (printf "<a href=%q class=%q>%s</a>" .RelPermalink "internal-link" $label) }}
+  {{ end }}
+{{ end }}
+<section class="article-content">{{ $content | safeHTML }}</section>

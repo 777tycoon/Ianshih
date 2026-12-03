@@ -1,0 +1,25 @@
+{{ $logo := resources.Get "brand/digivineyard-a.png" }}
+<header class="navline">
+  <div class="wrap">
+    <a class="brand" href="{{ site.Home.RelPermalink }}"><img class="brand-mark" src="{{ $logo.RelPermalink }}" width="44" height="44" alt="">{{ site.Title }}</a>
+    <nav class="navitems" aria-label="主導覽">
+      <a href="{{ site.Home.RelPermalink }}#topics">主題</a>
+      <a href="{{ relURL "archives/" }}">文章</a>
+      <a href="{{ relURL "search/" }}">搜尋</a>
+      <a class="nav-links" href="{{ relURL "links/" }}">連結</a>
+      {{ if site.Params.colorScheme.toggle }}
+        <button class="scheme-button" id="dark-mode-toggle" type="button" aria-label="深色模式" title="深色模式" aria-pressed="false">
+          <span aria-hidden="true">◐</span>
+        </button>
+        <script>
+          (() => {
+            const button = document.getElementById('dark-mode-toggle');
+            const sync = () => button.setAttribute('aria-pressed', String(document.documentElement.dataset.scheme === 'dark'));
+            window.addEventListener('onColorSchemeChange', sync);
+            sync();
+          })();
+        </script>
+      {{ end }}
+    </nav>
+  </div>
+</header>

@@ -1,3 +1,7 @@
 {{- /* Stack 主題預留的 <head> 擴充點：在此插入自訂內容 */ -}}
 {{- partial "jsonld.html" . -}}
 {{- partial "custom.html" . -}}
+{{ if or .IsHome (and .IsPage (eq .Section "post")) (eq .Layout "archives") }}
+  {{ $style := resources.Get "css/vineyard.css" | fingerprint "sha256" }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+{{ end }}

@@ -1,18 +1,53 @@
+{{ define "body-class" }}dv-layout{{ end }}
+{{ define "left-sidebar" }}{{ "" | safeHTML }}{{ end }}
 {{ define "main" }}
-    {{ $pages := where .Site.RegularPages "Type" "in" .Site.Params.mainSections }}
-    {{ $filtered := $pages }}
-    {{ $pag := .Paginate ($filtered) }}
-
-    <section class="article-list">
-        {{ range $index, $element := $pag.Pages }}
-            {{ partial "article-list/homepage" (dict "Page" . "IsFirst" (eq $index 0)) }}
-        {{ end }}
-    </section>
-
-    {{- partial "pagination.html" . -}}
-    {{- partial "footer/footer" . -}}
+{{ $posts := partial "vineyard/published.html" . }}
+{{ $paginator := .Paginate $posts }}
+{{ $featured := site.GetPage "/post/llm-wiki-blog-youtuber" }}
+{{ if not (in $posts $featured) }}{{ $featured = index $posts 0 }}{{ end }}
+{{ $latest := $paginator.Pages }}
+{{ if eq $paginator.PageNumber 1 }}
+  {{ $latest = first 6 ($posts.ByDate.Reverse) }}
+  {{ with $featured }}{{ $latest = first 6 ((where $posts "RelPermalink" "ne" .RelPermalink).ByDate.Reverse) }}{{ end }}
 {{ end }}
-
-{{ define "right-sidebar" }}
-    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+<div class="preview">
+  {{ partial "vineyard/nav.html" . }}
+  <div class="wrap" id="home">
+    <header class="masthead">
+      <h1>{{ site.Title }}</h1>
+      <p>在工作、閱讀與工具之間，種下值得回看的筆記。</p>
+    </header>
+    {{ if and $featured (eq $paginator.PageNumber 1) }}
+    <section class="hero" aria-labelledby="feature-title">
+      <div class="hero-copy">
+        <p class="kicker">封面專題 · Obsidian 與 AI</p>
+        <h2 id="feature-title">{{ $featured.Title }}</h2>
+        <p>{{ $featured.Description | truncate 88 }}</p>
+        <a class="cta" href="{{ $featured.RelPermalink }}">閱讀專題 <span aria-hidden="true">→</span></a>
+      </div>
+      {{ with $featured.Params.image }}{{ with $featured.Resources.Get . }}
+        <img class="hero-picture" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+      {{ end }}{{ end }}
+    </section>
+    {{ end }}
+    <section aria-labelledby="topics">
+      <div class="section-head"><h2 id="topics">逛主題</h2></div>
+      <div class="topics">
+        <details class="topic"><summary>Obsidian 與 AI</summary><p>筆記方法、工具實驗與發布工作流。</p><ul>{{ with site.GetPage "/categories/obsidian" }}<li><a href="{{ .RelPermalink }}">瀏覽 Obsidian 文章</a></li>{{ end }}{{ with site.GetPage "/categories/ai" }}<li><a href="{{ .RelPermalink }}">瀏覽 AI 文章</a></li>{{ end }}</ul></details>
+        <details class="topic"><summary>工程筆記</summary><p>案例、技術圖解與現場判斷。</p>{{ with $featured }}<ul><li><a href="{{ .RelPermalink }}">讀工程與 AI 筆記案例</a></li></ul>{{ end }}</details>
+        <details class="topic"><summary>投資研究</summary><p>目前的公開文章中沒有投資研究專文。</p></details>
+      </div>
+    </section>
+    <section aria-labelledby="latest">
+      <div class="section-head"><h2 id="latest">近期文章</h2><a href="{{ relURL "archives/" }}">全部文章</a></div>
+      <div class="article-cards">
+        {{ range $latest }}
+          {{ partial "vineyard/card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+    {{ partial "pagination.html" . }}
+  </div>
+  <div class="wrap">{{ partial "footer/footer.html" . }}</div>
+</div>
 {{ end }}

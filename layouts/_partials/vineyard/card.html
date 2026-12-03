@@ -1,0 +1,13 @@
+<article class="magazine-card">
+  {{ $page := . }}
+  {{ with .Params.image }}
+    {{ with $page.Resources.Get . }}
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt="">
+    {{ end }}
+  {{ end }}
+  <div class="magazine-card-copy">
+    <p class="kicker"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Description }}<p>{{ . | truncate 65 }}</p>{{ end }}
+  </div>
+</article>

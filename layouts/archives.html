@@ -1,0 +1,29 @@
+{{ define "body-class" }}dv-layout{{ end }}
+{{ define "left-sidebar" }}{{ "" | safeHTML }}{{ end }}
+{{ define "main" }}
+<div class="preview">
+  {{ partial "vineyard/nav.html" . }}
+  <div class="wrap archive-list">
+    <header class="masthead"><h1>文章總覽</h1></header>
+    {{ with site.GetPage "/categories" }}
+      <nav class="archive-categories" aria-label="文章分類">
+        {{ range .Pages }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+      </nav>
+    {{ end }}
+    {{ range (partial "vineyard/published.html" .).GroupByDate "2006" }}
+      <section class="archive-year" aria-labelledby="year-{{ .Key }}">
+        <h2 id="year-{{ .Key }}">{{ .Key }}</h2>
+        <ul>
+          {{ range .Pages.ByDate.Reverse }}
+            <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+    {{ with site.GetPage "/post/ai-era-note-taking" }}
+      <p class="demo-link"><a href="{{ .RelPermalink }}">查看〈AI 時代，我們還需要認真做筆記嗎？〉圖解示例</a></p>
+    {{ end }}
+  </div>
+  <div class="wrap">{{ partial "footer/footer.html" . }}</div>
+</div>
+{{ end }}
