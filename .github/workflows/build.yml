@@ -1,0 +1,23 @@
+name: Build site
+on:
+  push:
+    branches: [master, feat/stack-v4-migration]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - uses: peaceiris/actions-hugo@v2
+        with:
+          hugo-version: '0.171.0'
+          extended: true
+      - name: Build production site and check draft isolation
+        run: bash scripts/build-cloudflare.sh

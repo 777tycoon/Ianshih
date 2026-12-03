@@ -5,6 +5,7 @@ param(
     [string]$CacheDirectory = 'D:\HugoCache',
     [int]$Port = 1313,
     [switch]$BuildOnly,
+    [switch]$IncludeDrafts,
     [string]$Destination = 'D:\HugoCache\migration-v4-build'
 )
 $ErrorActionPreference = 'Stop'
@@ -21,6 +22,7 @@ try {
     $env:PATH = "$SassDirectory;$previousPath"
     $env:HUGO_BUILD_NOJSCONFIGINASSETS = 'true'
     $common = @('--source', $projectRoot, '--cacheDir', $CacheDirectory, '--noBuildLock')
+    if ($IncludeDrafts) { $common += '--buildDrafts' }
     if ($BuildOnly) {
         & $HugoPath @common --environment production --destination $Destination --minify
     } else {

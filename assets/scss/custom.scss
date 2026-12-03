@@ -339,3 +339,38 @@
     color: var(--card-text-color-tertiary);
     opacity: 1;
 }
+
+/* Stack v4 提示文字：保留原有底色，為淺深色各自提供足夠對比的語意色。 */
+:root[data-scheme="light"] {
+    --alert-note-color: #1f62a6;
+    --alert-tip-color: #246a35;
+    --alert-important-color: #7040b0;
+    --alert-warning-color: #805800;
+    --alert-caution-color: #b02b26;
+}
+:root[data-scheme="dark"] {
+    --alert-note-color: #79b8ff;
+    --alert-tip-color: #77d887;
+    --alert-important-color: #b99af3;
+    --alert-warning-color: #e5b64f;
+    --alert-caution-color: #ff928a;
+}
+
+:root[data-scheme="dark"] .article-content blockquote.alert .alert-body a {
+    color: var(--accent-color);
+    text-decoration: underline;
+
+    &:hover, &:focus-visible {
+        color: var(--accent-color-darker);
+    }
+}
+
+/* Mermaid 產生的 SVG 以 ID 規則指定文字色，需 !important 覆寫；包含放大視窗。 */
+:root[data-scheme="dark"] :is(.mermaid-wrapper, #mermaid-modal-content) svg {
+    .edgeLabel, .edgeLabel span, .edgeLabel p {
+        color: #edf2e9 !important;
+    }
+    .edgeLabel text {
+        fill: #edf2e9 !important;
+    }
+}
