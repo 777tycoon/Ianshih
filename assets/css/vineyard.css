@@ -225,7 +225,7 @@ html[data-scheme="dark"] .dv-layout .navline{border-color:var(--line)}
  .dv-layout .navline .wrap{flex-wrap:wrap;gap:.1rem .5rem;padding-block:.3rem}
 }
 
-.dv-layout .article-layout .article-content :is(blockquote,.video-wrapper){width:auto;max-width:100%;margin-inline:0}
+.dv-layout .article-layout .article-content :is(blockquote,.video-wrapper,.gallery){width:auto;max-width:100%;margin-inline:0}
 .dv-layout .reading .subsection-list{width:100%;max-width:100%;margin-inline:0;overflow-x:auto}
 .dv-layout .reading h2{font-size:1.65rem}
 @container preview (max-width:740px){
