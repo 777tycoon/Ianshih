@@ -8,6 +8,7 @@ tags: [hugo, digital-garden, ai-collaboration]
 categories: [Hugo]
 weight: 1
 image: home-before-after-desktop.png
+coverFit: natural
 ---
 
 以前打開 DigiVineyard，首頁會先看到最新一篇文章，再往下翻。桌機兩側有導覽、搜尋、分類和標籤。這個版面很適合找最近更新，但這個版型有點無趣。

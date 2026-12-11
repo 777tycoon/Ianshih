@@ -1,0 +1,11 @@
+{{ $related := .Site.RegularPages.Related . | first 5 }}
+{{ with $related }}
+  <aside class="related-articles" aria-labelledby="related-articles-title">
+    <h2 id="related-articles-title">{{ T "article.relatedContent" }}</h2>
+    <div class="article-cards">
+      {{ range . }}
+        {{ partial "vineyard/card.html" . }}
+      {{ end }}
+    </div>
+  </aside>
+{{ end }}

@@ -180,7 +180,7 @@ body.dv-layout{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 
 .dv-layout .reading .article-content{font:inherit;color:var(--ink);padding:0;line-height:1.75}
 .dv-layout .reading .article-content>*{margin-inline:0}
 .dv-layout .article-content :is(img,iframe,video){max-width:100%}
-.dv-layout .article-content img:not([height]){height:auto}
+.dv-layout .article-content img:is(.gallery-image,:not([height])){height:auto}
 .dv-layout .reading .article-content a{box-shadow:none;color:var(--secondary)}
 .dv-layout .article-content :is(pre,.highlight,.table-wrapper){max-width:100%;overflow-x:auto}
 .dv-layout .article-content .diagram{width:auto;padding:1.15rem;margin-top:1rem}
@@ -206,7 +206,15 @@ body.dv-layout{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 
 .archive-categories a{padding:.16rem .52rem;border:1px solid var(--line);border-radius:4px}
 .dv-layout .navitems .scheme-button{background:none;color:var(--primary);border:1px solid var(--line);border-radius:6px;padding:.15rem .45rem;cursor:pointer}
 .dv-layout .reading .article-footer{margin-top:1.75rem;padding:.85rem 0;color:var(--muted)}
-.dv-layout .reading .article-footer a{color:var(--secondary)}
+.dv-layout .reading .article-footer .article-tags a{
+ color:var(--secondary);
+ background:var(--lilac);
+ border:1px solid var(--line);
+ font:650 .85rem/1.4 var(--sans);
+ padding:.36rem .68rem;
+ text-decoration:none;
+}
+.dv-layout .reading .article-footer .article-tags a:hover{text-decoration:underline}
 html[data-scheme="dark"] .dv-layout{
  --paper:#181322;--white:#211b2b;--ink:#f3ebf5;--muted:#d2c6d5;--line:#514656;
  --primary:#8de0aa;--secondary:#d7aef5;--deep-leaf:#a2e5b8;--midnight:#e1bafa;
@@ -237,4 +245,14 @@ html[data-scheme="dark"] .dv-layout .navline{border-color:var(--line)}
 @container preview (max-width:740px){
  .dv-layout .navline .wrap{flex-wrap:wrap;align-content:center}
  .dv-layout .navitems a{white-space:nowrap}
+}
+.dv-layout .article-cover--natural{height:auto}
+.dv-layout .reading .related-articles{margin-top:1.4rem}
+.related-articles .magazine-card{display:block}
+.related-articles .magazine-card img{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
+@container preview (max-width:740px){
+ .related-articles .article-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container preview (max-width:540px){
+ .related-articles .article-cards{grid-template-columns:1fr}
 }
