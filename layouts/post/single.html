@@ -6,7 +6,7 @@
 {{ if .Params.previewDemo }}{{ $cover = resources.Get "brand/notebook-cover.png" }}{{ end }}
 <div class="preview">
   {{ partial "vineyard/nav.html" . }}
-  <article class="wrap article-layout" id="article">
+  <article class="wrap article-layout{{ if .Params.compactGallery }} article-layout--compact-gallery{{ end }}" id="article">
     <header>
       <a class="breadcrumb" href="{{ site.Home.RelPermalink }}">← 回雜誌首頁</a>
       <p class="kicker">{{ if .Params.previewDemo }}筆記與 AI · 圖解示例{{ else }}{{ with first 1 (.GetTerms "categories") }}{{ (index . 0).LinkTitle }} · {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}</p>

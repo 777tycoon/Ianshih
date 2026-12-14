@@ -247,6 +247,13 @@ html[data-scheme="dark"] .dv-layout .navline{border-color:var(--line)}
  .dv-layout .navitems a{white-space:nowrap}
 }
 .dv-layout .article-cover--natural{height:auto}
+.dv-layout .article-layout--compact-gallery .article-content img.gallery-image{
+ display:block;
+ width:auto;
+ height:auto;
+ max-height:min(30rem,62svh);
+ margin-inline:auto;
+}
 .dv-layout .reading .related-articles{margin-top:1.4rem}
 .related-articles .magazine-card{display:block}
 .related-articles .magazine-card img{width:100%;height:auto;min-height:0;aspect-ratio:16/9}
