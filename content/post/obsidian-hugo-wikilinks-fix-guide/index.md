@@ -8,6 +8,10 @@ categories:
   - Obsidian
   - Hugo
 tags:
+  - Obsidian
+  - Hugo
+  - WikiLinks
+  - 數位花園
 weight: 1
 source: https://digivineyard.com/p/obsidian-hugo-wikilinks-fix-guide/
 ---

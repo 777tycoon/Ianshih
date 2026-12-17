@@ -29,6 +29,7 @@
       "@type" "WebSite"
       "@id" (printf "%s#website" site.Home.Permalink)
       "name" site.Title
+      "alternateName" (slice "Digital Vineyard" "The Digital Vineyard")
       "url" site.Home.Permalink
       "inLanguage" site.Language.Locale
       "author" (dict "@id" (printf "%s#author" site.Home.Permalink))
@@ -37,10 +38,9 @@
   {{- $data = dict "@context" "https://schema.org" "@graph" (slice $website $author) -}}
 
 {{- else if and .IsPage (in $mainSections .Section) -}}
-  {{- /* ---------- 文章頁：BlogPosting ---------- */ -}}
+  {{- /* ---------- 文章頁：BlogPosting + BreadcrumbList (+ 可選 FAQPage) ---------- */ -}}
   {{- $desc := .Description | default (.Summary | plainify | replaceRE `\s+` " " | truncate 160) -}}
   {{- $post := dict
-      "@context" "https://schema.org"
       "@type" "BlogPosting"
       "headline" .Title
       "url" .Permalink
@@ -66,7 +66,35 @@
     {{- end -}}
   {{- end -}}
   {{- with site.Params.article.license.default }}{{ $post = merge $post (dict "license" .) }}{{ end -}}
-  {{- $data = $post -}}
+
+  {{- $crumbItems := slice (dict "@type" "ListItem" "position" 1 "name" site.Title "item" site.Home.Permalink) -}}
+  {{- $pos := 2 -}}
+  {{- with .Params.categories -}}
+    {{- $cat := index . 0 -}}
+    {{- $catUrl := printf "%scategories/%s/" site.Home.Permalink ($cat | urlize) -}}
+    {{- $crumbItems = $crumbItems | append (dict "@type" "ListItem" "position" $pos "name" $cat "item" $catUrl) -}}
+    {{- $pos = add $pos 1 -}}
+  {{- end -}}
+  {{- $crumbItems = $crumbItems | append (dict "@type" "ListItem" "position" $pos "name" .Title "item" .Permalink) -}}
+  {{- $breadcrumb := dict "@type" "BreadcrumbList" "itemListElement" $crumbItems -}}
+
+  {{- $graph := slice $post $breadcrumb -}}
+
+  {{- with .Params.faq -}}
+    {{- $faqEntities := slice -}}
+    {{- range . -}}
+      {{- $faqEntities = $faqEntities | append (dict
+          "@type" "Question"
+          "name" .question
+          "acceptedAnswer" (dict "@type" "Answer" "text" .answer)
+      ) -}}
+    {{- end -}}
+    {{- if gt (len $faqEntities) 0 -}}
+      {{- $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $faqEntities) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $data = dict "@context" "https://schema.org" "@graph" $graph -}}
 {{- end -}}
 
 {{- if $data }}

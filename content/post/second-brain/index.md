@@ -1,12 +1,16 @@
 ---
 title: 打造第二大腦：Tiago Forte 的數位生產力系統 (Building a Second Brain)
-description: 探討如何透過 CODE 與 PARA 框架，將碎片化資訊轉化為具價值的數位資產。
+description: 完整解析 Tiago Forte 的「第二大腦」核心方法：如何用 CODE 流程與 PARA 分類法整理 Obsidian 筆記，將碎片化資訊轉化為可複用的知識資產。
 slug: second-brain
 date: 2026-03-06 09:30:00+0800
 image:
 categories:
   - Obsidian
 tags:
+  - 第二大腦
+  - Tiago Forte
+  - Obsidian
+  - 知識管理
 weight: 1
 ---
 
