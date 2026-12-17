@@ -12,7 +12,7 @@
   {{- $noindex = true -}}
 {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
   {{- $noindex = true -}}
-{{- else if .IsNode -}}
+{{- else if .IsBranch -}}
   {{- if gt .Paginator.PageNumber 1 -}}
     {{- $noindex = true -}}
   {{- end -}}
