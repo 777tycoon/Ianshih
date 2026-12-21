@@ -62,3 +62,10 @@ categories: []
 ## 🍷 熟成反思
 
 最初只是想在手機上把一篇論文讀完。這次 AI 幫上忙的地方很具體，先協助翻譯和整理段落，再一起找出為什麼電子書匯不進去。最後我得到的是一份可以接著讀的電子書，下次碰到同樣麻煩，也有一套自己用過的做法可以接著改。
+
+### 順手分享:這一個讓 PDF 論文在手機上讀起來不那麼痛苦的小工具
+
+有需要把其他雙欄論文或 Markdown 筆記轉成手機電子書的朋友，可以直接到 GitHub 下載這支通用腳本：
+[pdf-to-mobile-epub](https://github.com/777tycoon/pdf-to-mobile-epub)。
+
+> **版權聲明：** 本文原載於 [Digital Vineyard](https://digivineyard.com)，轉載請註明出處。
