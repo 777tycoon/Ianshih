@@ -6,12 +6,22 @@
   <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
 {{ end }}
 
-{{- /* Avoid indexing low-value search, taxonomy, and paginated list pages */ -}}
+{{- /* Avoid indexing low-value search, /page/ section, tags, thin categories, and paginated list pages */ -}}
 {{- $noindex := false -}}
 {{- if eq .Layout "search" -}}
   {{- $noindex = true -}}
-{{- else if or (eq .Kind "taxonomy") (eq .Kind "term") -}}
+{{- else if and (eq .Kind "section") (eq .Section "page") -}}
   {{- $noindex = true -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $noindex = true -}}
+{{- else if eq .Kind "term" -}}
+  {{- if eq .Data.Plural "categories" -}}
+    {{- if and (eq (len .Content) 0) (ne .Params.seoIndex true) -}}
+      {{- $noindex = true -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $noindex = true -}}
+  {{- end -}}
 {{- else if .IsBranch -}}
   {{- if gt .Paginator.PageNumber 1 -}}
     {{- $noindex = true -}}

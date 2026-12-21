@@ -17,11 +17,11 @@ hasCJKLanguage = true
 
 # Change it to your Disqus shortname before using
 
-[pagination]
-pagerSize = 5
-
 # Sitemap & robots
 enableRobotsTXT = true
+
+[pagination]
+pagerSize = 5
 
 [outputs]
   home = ["HTML", "RSS", "llms"]

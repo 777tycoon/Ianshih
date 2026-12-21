@@ -3,8 +3,19 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   {{- range .Data.Pages -}}
     {{- $isSearch := eq .Layout "search" -}}
-    {{- $isTaxOrTerm := or (eq .Kind "taxonomy") (eq .Kind "term") -}}
-    {{- if and .Permalink (not $isSearch) (not $isTaxOrTerm) (ne .Params.sitemap.disable true) }}
+    {{- $isPageSection := and (eq .Kind "section") (eq .Section "page") -}}
+    {{- $isTaxonomy := eq .Kind "taxonomy" -}}
+    {{- $isThinTerm := false -}}
+    {{- if eq .Kind "term" -}}
+      {{- if eq .Data.Plural "categories" -}}
+        {{- if and (eq (len .Content) 0) (ne .Params.seoIndex true) -}}
+          {{- $isThinTerm = true -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $isThinTerm = true -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if and .Permalink (not $isSearch) (not $isPageSection) (not $isTaxonomy) (not $isThinTerm) (ne .Params.sitemap.disable true) }}
   <url>
     <loc>{{ .Permalink }}</loc>
     {{- if not .Lastmod.IsZero }}
