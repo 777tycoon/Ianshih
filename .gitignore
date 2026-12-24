@@ -2,6 +2,7 @@ public
 resources
 .hugo_build.lock
 DEPLOYMENT_GUIDE.md
+*.log
 
 # SSH & private key safeguards
 *ed25519*
