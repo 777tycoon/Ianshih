@@ -3,7 +3,7 @@
 {{ define "main" }}
 {{ $posts := partial "vineyard/published.html" . }}
 {{ $paginator := .Paginate $posts }}
-{{ $featured := site.GetPage "/post/llm-wiki-blog-youtuber" }}
+{{ $featured := site.GetPage "/post/pdf-to-mobile-bilingual-epub-with-ai" }}
 {{ if not (in $posts $featured) }}{{ $featured = index $posts 0 }}{{ end }}
 {{ $latest := $paginator.Pages }}
 {{ if eq $paginator.PageNumber 1 }}
@@ -20,7 +20,7 @@
     {{ if and $featured (eq $paginator.PageNumber 1) }}
     <section class="hero" aria-labelledby="feature-title">
       <div class="hero-copy">
-        <p class="kicker">封面專題 · Obsidian 與 AI</p>
+        <p class="kicker">封面專題 · AI 與論文閱讀</p>
         <h2 id="feature-title">{{ $featured.Title }}</h2>
         <p>{{ $featured.Description | truncate 88 }}</p>
         <a class="cta" href="{{ $featured.RelPermalink }}">閱讀專題 <span aria-hidden="true">→</span></a>
@@ -30,14 +30,6 @@
       {{ end }}{{ end }}
     </section>
     {{ end }}
-    <section aria-labelledby="topics">
-      <div class="section-head"><h2 id="topics">逛主題</h2></div>
-      <div class="topics">
-        <details class="topic"><summary>Obsidian 與 AI</summary><p>筆記方法、工具實驗與發布工作流。</p><ul>{{ with site.GetPage "/categories/obsidian" }}<li><a href="{{ .RelPermalink }}">瀏覽 Obsidian 文章</a></li>{{ end }}{{ with site.GetPage "/categories/ai" }}<li><a href="{{ .RelPermalink }}">瀏覽 AI 文章</a></li>{{ end }}</ul></details>
-        <details class="topic"><summary>工程筆記</summary><p>案例、技術圖解與現場判斷。</p>{{ with $featured }}<ul><li><a href="{{ .RelPermalink }}">讀工程與 AI 筆記案例</a></li></ul>{{ end }}</details>
-        <details class="topic"><summary>投資研究</summary><p>目前的公開文章中沒有投資研究專文。</p></details>
-      </div>
-    </section>
     <section aria-labelledby="latest">
       <div class="section-head"><h2 id="latest">近期文章</h2><a href="{{ relURL "archives/" }}">全部文章</a></div>
       <div class="article-cards">

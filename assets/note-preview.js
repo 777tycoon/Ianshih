@@ -25,7 +25,7 @@ function showPreview(event) {
   preview.style.left = Math.max(8, Math.min(anchor.left, innerWidth - preview.offsetWidth - 8)) + "px";
 }
 
-for (const link of document.querySelectorAll(".internal-link[data-preview]")) {
+for (const link of document.querySelectorAll(".article-content a[data-preview]")) {
   if (!link.dataset.preview) continue;
   link.addEventListener("pointerenter", showPreview);
   link.addEventListener("pointerleave", hidePreview);

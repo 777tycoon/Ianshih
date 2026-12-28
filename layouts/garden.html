@@ -1,0 +1,11 @@
+{{ define "body-class" }}dv-layout{{ end }}
+{{ define "left-sidebar" }}{{ "" | safeHTML }}{{ end }}
+{{ define "main" }}
+<div class="preview">
+  {{ partial "vineyard/nav.html" . }}
+  <article class="wrap article-layout note-layout">
+    <header><h1 class="article-title">{{ .Title }}</h1></header>
+    <div class="reading">{{ partial "vineyard/content.html" . }}</div>
+  </article>
+</div>
+{{ end }}

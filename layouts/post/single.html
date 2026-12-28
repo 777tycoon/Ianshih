@@ -19,6 +19,7 @@
     {{ end }}
     <div class="reading">
       {{ partial "vineyard/content.html" . }}
+      {{ partial "vineyard/backlinks.html" . }}
       {{ partial "article/components/footer.html" . }}
       {{ if .Params.links }}{{ partial "article/components/links" . }}{{ end }}
       {{ partial "vineyard/related.html" . }}

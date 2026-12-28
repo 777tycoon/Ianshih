@@ -23,8 +23,7 @@
   {{ $label := default $slug (index . 2) }}
   {{ $target := or (site.GetPage (printf "/post/%s" $slug)) (site.GetPage (printf "/notes/%s" $slug)) }}
   {{ with $target }}
-    {{ $summary := "" }}
-    {{ if eq .Section "notes" }}{{ $summary = .Description }}{{ end }}
+    {{ $summary := .Description }}
     {{ $link := printf `<a href="%s" class="internal-link" data-preview="%s">%s</a>` (.RelPermalink | htmlEscape) ($summary | htmlEscape) ($label | htmlEscape) }}
     {{ $content = replace $content $match $link }}
   {{ end }}

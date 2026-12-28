@@ -244,6 +244,7 @@ html[data-scheme="dark"] .dv-layout .navline{border-color:var(--line)}
 }
 @container preview (max-width:740px){
  .dv-layout .navline .wrap{flex-wrap:wrap;align-content:center}
+ .dv-layout .navitems{flex-wrap:wrap;max-width:100%;column-gap:.8rem}
  .dv-layout .navitems a{white-space:nowrap}
 }
 .dv-layout .article-cover--natural{height:auto}

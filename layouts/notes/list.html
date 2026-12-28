@@ -1,0 +1,16 @@
+{{ define "body-class" }}dv-layout{{ end }}
+{{ define "left-sidebar" }}{{ "" | safeHTML }}{{ end }}
+{{ define "main" }}
+<div class="preview">
+  {{ partial "vineyard/nav.html" . }}
+  <div class="wrap archive-list">
+    <header class="masthead"><h1>研究筆記</h1></header>
+    {{ range (where .RegularPages "Draft" false).ByTitle }}
+      <section class="archive-year">
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Description }}</p>
+      </section>
+    {{ end }}
+  </div>
+</div>
+{{ end }}
