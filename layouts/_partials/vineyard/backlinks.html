@@ -2,8 +2,9 @@
 {{ range where site.RegularPages "Section" "in" (slice "post" "notes") }}
   {{ if ne .RelPermalink $.RelPermalink }}
     {{ $body := partialCached "vineyard/content.html" . .RelPermalink }}
-    {{ $href := printf `href="%s"` ($.RelPermalink | htmlEscape) }}
-    {{ if in $body $href }}
+    {{ $url := $.RelPermalink | htmlEscape | replaceRE `([.\\+*?()|\[\]{}^$])` `\$1` }}
+    {{ $pattern := printf `(?i)<a\s(?:[^>]*\s)?href\s*=\s*["']?%s(?:[?#]|["'\s>])` $url }}
+    {{ if findRE $pattern $body 1 }}
       {{ $sources = $sources | append . }}
     {{ end }}
   {{ end }}

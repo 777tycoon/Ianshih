@@ -21,3 +21,5 @@ jobs:
           extended: true
       - name: Build production site and check draft isolation
         run: bash scripts/build-cloudflare.sh
+      - name: Verify note links, previews and backlinks
+        run: python3 scripts/check-notes.py public
