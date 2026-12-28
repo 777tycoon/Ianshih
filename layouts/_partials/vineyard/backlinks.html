@@ -1,0 +1,20 @@
+{{ $sources := slice }}
+{{ range where site.RegularPages "Section" "in" (slice "post" "notes") }}
+  {{ if ne .RelPermalink $.RelPermalink }}
+    {{ $body := partial "vineyard/content.html" . }}
+    {{ $href := printf `href="%s"` ($.RelPermalink | htmlEscape) }}
+    {{ if in $body $href }}
+      {{ $sources = $sources | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $sources }}
+  <aside aria-label="反向連結">
+    <h2>引用這篇筆記的文章與筆記</h2>
+    <ul>
+      {{ range .ByTitle }}
+        <li>{{ if eq .Section "post" }}文章{{ else }}筆記{{ end }} · <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  </aside>
+{{ end }}

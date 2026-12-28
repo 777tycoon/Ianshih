@@ -263,3 +263,21 @@ html[data-scheme="dark"] .dv-layout .navline{border-color:var(--line)}
 @container preview (max-width:540px){
  .related-articles .article-cards{grid-template-columns:1fr}
 }
+.note-layout > .reading {
+  grid-column: 1;
+}
+
+#note-preview {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  max-width: min(22rem, calc(100vw - 16px));
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--card-background, white);
+  color: var(--card-text-color-main, #222);
+  font-size: 16px;
+  line-height: 1.6;
+  box-shadow: 0 4px 24px #0003;
+}

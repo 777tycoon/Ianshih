@@ -21,8 +21,16 @@
   {{ $match := index . 0 }}
   {{ $slug := index . 1 }}
   {{ $label := default $slug (index . 2) }}
-  {{ with site.GetPage (printf "/post/%s" $slug) }}
-    {{ $content = replace $content $match (printf "<a href=%q class=%q>%s</a>" .RelPermalink "internal-link" $label) }}
+  {{ $target := or (site.GetPage (printf "/post/%s" $slug)) (site.GetPage (printf "/notes/%s" $slug)) }}
+  {{ with $target }}
+    {{ $summary := "" }}
+    {{ if eq .Section "notes" }}{{ $summary = .Description }}{{ end }}
+    {{ $link := printf `<a href="%s" class="internal-link" data-preview="%s">%s</a>` (.RelPermalink | htmlEscape) ($summary | htmlEscape) ($label | htmlEscape) }}
+    {{ $content = replace $content $match $link }}
   {{ end }}
 {{ end }}
 <section class="article-content">{{ $content | safeHTML }}</section>
+{{ if in $content `data-preview="` }}
+  {{ $script := resources.Get "note-preview.js" | fingerprint }}
+  <script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}
