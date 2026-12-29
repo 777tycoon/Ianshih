@@ -1,14 +1,15 @@
 {{- /*
-  流量追蹤碼預留位置：
-  請在此貼上 Google Analytics 4 (GA4) 或 Cloudflare Web Analytics 的追蹤腳本。
-  範例（GA4）：
-  {{- if hugo.IsProduction -}}
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
-  {{- end -}}
+  Google Analytics 4 (GA4) 追蹤碼：
+  僅在正式建置（hugo.IsProduction）且 config/_default/config.toml 有設定 services.googleAnalytics.id 時載入。
 */ -}}
+{{- if hugo.IsProduction -}}
+  {{- with .Site.Config.Services.GoogleAnalytics.ID -}}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ . }}');
+</script>
+  {{- end -}}
+{{- end -}}

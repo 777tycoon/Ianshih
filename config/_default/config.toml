@@ -37,3 +37,8 @@ pagerSize = 5
   changefreq = "weekly"
   priority = 0.5
   filename = "sitemap.xml"
+
+# Google Analytics 4（填入你的評估 ID，格式：G-XXXXXXXXXX；留空時不會載入追蹤碼）
+[services]
+  [services.googleAnalytics]
+    id = "G-REJ6PFGK07"
