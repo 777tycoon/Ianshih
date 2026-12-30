@@ -2,7 +2,16 @@
   {{ $page := . }}
   {{ with .Params.image }}
     {{ with $page.Resources.Get . }}
-      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" alt="">
+      {{- if in (slice "png" "jpeg" "jpg" "webp") .MediaType.SubType -}}
+        {{- $src := . -}}
+        {{- $w400 := $src.Resize "400x webp q80" -}}
+        {{- $w640 := $src.Resize "640x webp q80" -}}
+        {{- $w800 := $src -}}
+        {{- if gt $src.Width 800 }}{{ $w800 = $src.Resize "800x webp q80" }}{{ end -}}
+        <img src="{{ $w640.RelPermalink }}" srcset="{{ $w400.RelPermalink }} {{ $w400.Width }}w, {{ $w640.RelPermalink }} {{ $w640.Width }}w, {{ $w800.RelPermalink }} {{ $w800.Width }}w" sizes="(max-width: 740px) 30vw, 400px" width="{{ $w640.Width }}" height="{{ $w640.Height }}" loading="lazy" decoding="async" alt="">
+      {{- else -}}
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async" alt="">
+      {{- end -}}
     {{ end }}
   {{ end }}
   <div class="magazine-card-copy">

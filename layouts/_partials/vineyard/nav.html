@@ -1,7 +1,9 @@
 {{ $logo := resources.Get "brand/digivineyard-a.png" }}
+{{ $logo2x := $logo.Fit "88x88 webp q85" }}
+{{ $logo3x := $logo.Fit "132x132 webp q85" }}
 <header class="navline">
   <div class="wrap">
-    <a class="brand" href="{{ site.Home.RelPermalink }}"><img class="brand-mark" src="{{ $logo.RelPermalink }}" width="44" height="44" alt="">{{ site.Title }}</a>
+    <a class="brand" href="{{ site.Home.RelPermalink }}"><img class="brand-mark" src="{{ $logo2x.RelPermalink }}" srcset="{{ $logo2x.RelPermalink }} 88w, {{ $logo3x.RelPermalink }} 132w" sizes="44px" width="44" height="44" decoding="async" alt="">{{ site.Title }}</a>
     <nav class="navitems" aria-label="主導覽">
       <a href="{{ relURL "archives/" }}">文章</a>
       <a href="{{ relURL "notes/" }}">Notes</a>

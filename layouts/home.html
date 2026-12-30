@@ -26,7 +26,16 @@
         <a class="cta" href="{{ $featured.RelPermalink }}">閱讀專題 <span aria-hidden="true">→</span></a>
       </div>
       {{ with $featured.Params.image }}{{ with $featured.Resources.Get . }}
-        <img class="hero-picture" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">
+        {{- if in (slice "png" "jpeg" "jpg" "webp") .MediaType.SubType -}}
+          {{- $src := . -}}
+          {{- $w640 := $src.Resize "640x webp q82" -}}
+          {{- $w960 := $src.Resize "960x webp q82" -}}
+          {{- $w1280 := $src -}}
+          {{- if gt $src.Width 1280 }}{{ $w1280 = $src.Resize "1280x webp q82" }}{{ end -}}
+          <img class="hero-picture" src="{{ $w960.RelPermalink }}" srcset="{{ $w640.RelPermalink }} {{ $w640.Width }}w, {{ $w960.RelPermalink }} {{ $w960.Width }}w, {{ $w1280.RelPermalink }} {{ $w1280.Width }}w" sizes="(max-width: 740px) calc(100vw - 2rem), 660px" width="{{ $w960.Width }}" height="{{ $w960.Height }}" fetchpriority="high" decoding="sync" alt="">
+        {{- else -}}
+          <img class="hero-picture" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high" alt="">
+        {{- end -}}
       {{ end }}{{ end }}
     </section>
     {{ end }}
