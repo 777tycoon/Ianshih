@@ -1,4 +1,14 @@
-{{ with .GitInfo }}
-  {{ $date := time.In "Asia/Taipei" .CommitDate }}
-  <p class="kicker">最後更新 <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "2006 年 1 月 2 日" }}</time></p>
+{{ $date := .Date }}
+{{ with .GitInfo }}{{ $date = .CommitDate }}{{ end }}
+{{ $date = time.In "Asia/Taipei" $date }}
+{{ $iso := $date.Format "2006-01-02" }}
+{{ if eq .Slug "now" }}
+  {{ with .GitInfo }}
+    <p class="kicker">最後更新 <time datetime="{{ $iso }}">{{ $date.Format "2006 年 1 月 2 日" }}</time></p>
+  {{ end }}
+{{ else }}
+  {{ $label := cond (eq .Section "notes") "筆記" "文章" }}
+  {{ with .Params.categories }}{{ $label = index . 0 }}{{ end }}
+  {{ with .Params.tags }}{{ $label = index . 0 }}{{ end }}
+  <p class="kicker">{{ $label }} · <time datetime="{{ $iso }}">{{ $iso }}</time></p>
 {{ end }}
