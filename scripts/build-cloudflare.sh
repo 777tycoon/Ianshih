@@ -13,6 +13,9 @@ printf '%s  %s\n' '32d2eb5b83cbc180fce9657ff3c57401a9006c59eccfe0bfdde0aa755a66d
 tar -xzf "$archive" -C "$tools_dir"
 export PATH="$tools_dir/dart-sass:$PATH"
 [[ "$(sass --version)" == "1.108.2" ]]
+if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+  git fetch --unshallow
+fi
 hugo --gc --minify
 
 test -f public/links/index.html
