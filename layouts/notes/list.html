@@ -8,6 +8,7 @@
     {{ range (where .RegularPages "Draft" false).ByTitle }}
       <section class="archive-year">
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ partial "vineyard/git-date.html" . }}
         <p>{{ .Description }}</p>
       </section>
     {{ end }}

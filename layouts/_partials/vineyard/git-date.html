@@ -1,0 +1,4 @@
+{{ with .GitInfo }}
+  {{ $date := time.In "Asia/Taipei" .CommitDate }}
+  <p class="kicker">最後更新 <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "2006 年 1 月 2 日" }}</time></p>
+{{ end }}
